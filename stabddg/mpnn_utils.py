@@ -121,7 +121,7 @@ def parse_PDB_biounits(x, atoms=['N','CA','C'], chain=None):
   except TypeError:
       return 'no_chain', 'no_chain'
 
-class StructureDataset():
+class StructureDataset(torch.utils.data.Dataset):
     def __init__(self, pdb_dict_list, verbose=True, truncate=None, max_length=100,
         alphabet='ACDEFGHIKLMNPQRSTVWYX'):
         alphabet_set = set([a for a in alphabet])
